@@ -162,6 +162,9 @@
     }
     .graf-bawah { display: flex; padding-left: 24px; margin-top: 6px; }
     .graf-bawah > div { flex: 1; display: flex; justify-content: center; }
+    .graf-bawah > div.ada-butang { justify-content: flex-end; }
+    .tindan-butang { display: inline-flex; flex-direction: column; align-items: stretch; gap: 7px; }
+    .tindan-butang .btn-spm { justify-content: center; }
     .btn-spm {
       display: inline-flex; align-items: center; gap: 5px; font-size: 0.66rem; font-weight: 800; color: #fecaca;
       padding: 6px 10px; border-radius: 999px; white-space: nowrap;
@@ -243,7 +246,7 @@
     .mini-baris b { width: 22px; text-align: right; font-size: 0.7rem; font-variant-numeric: tabular-nums; }
     .mini-baris b.merah { color: var(--merah-terang); }
     .mini-baris b.biru { color: var(--biru-terang); }
-    .kk-kaki { padding: 0 14px 14px 70px; margin-top: -4px; }
+    .kk-kaki { padding: 0 14px 14px 70px; margin-top: -4px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
 
     /* ── Jangan ulang ── */
     .jangan { list-style: none; margin-top: 10px; display: flex; flex-direction: column; }
@@ -380,6 +383,23 @@
     .banding li::before { position: absolute; left: 0; top: 0; font-size: 0.7rem; }
     .b-spm li::before { content: '✕'; color: #f87171; }
     .b-sem li::before { content: '✓'; color: #34d399; }
+    .banding .b-periksa { background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.4); }
+    .banding .b-pres { background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .b-periksa h5 { color: #93c5fd; }
+    .b-pres h5 { color: #fca5a5; }
+    .b-periksa li::before { content: '•'; color: #60a5fa; }
+    .b-pres li::before { content: '•'; color: #f87171; }
+    .btn-spm-besar + .btn-spm-besar { margin-top: 10px; }
+
+    /* ── Kelainan untuk Presentation: graf khas ── */
+    .pg { margin-top: 14px; border-radius: 16px; padding: 12px 10px 10px; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border-soft); }
+    .pg .legenda { margin-top: 0; justify-content: center; }
+    .pg-graf { position: relative; display: flex; margin-top: 6px; }
+    .pg-graf::after { content: ''; position: absolute; left: 6px; right: 6px; top: 156px; border-top: 1px solid rgba(148, 163, 184, 0.32); }
+    .pg-kmp { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding-top: 26px; }
+    .pg-palang { height: 130px; display: flex; align-items: flex-end; gap: 10px; }
+    .pg-label { font-size: 0.7rem; font-weight: 700; color: #cbd5e1; text-align: center; line-height: 1.3; margin-top: 9px; padding: 0 4px; }
+    .pg-nota { font-size: 0.64rem; color: #64748b; text-align: center; margin-top: 8px; }
 
     @media (prefers-reduced-motion: reduce) {
       .palang, .mini-trek i, .helaian, .lapik { transition: none; }
@@ -572,6 +592,32 @@
       }
     };
 
+    // Butang kedua pada palang ketiga: kelainan untuk presentation (graf khas + catatan)
+    var PRES = {
+      graf: [
+        { label: 'Hafal skrip sahaja, tanpa faham', tersekat: 9, berkesan: 3 },
+        { label: 'Project Deeplearn bersama AI + hafal skrip', tersekat: 2, berkesan: 9 }
+      ],
+      presentation: [
+        'Presentation kena <b>hafal skrip</b>.',
+        'Tetapi kalau hanya hafal skrip tanpa faham, kita akan <b>tersekat juga</b> bila presentation.',
+        'Bila hafalan sudah tersangkut, kita tak boleh cover apa-apa sebab tak faham.'
+      ],
+      periksa: [
+        'Presentation memang lain daripada periksa.',
+        'Untuk periksa, tak perlu faham secara mendalam sangat. Bidang kita akauntan, jadi faham mendalam dalam bidang lain agak buang masa dan kurang produktif, ibarat <b>ilmu tanpa amal</b>.',
+        'Lebih baik buat <b>latihan akaun</b> daripada deeplearn.',
+        'Sebab bila kita hafal nota lecture, selalunya kita sudah faham, cuma tak mendalam.'
+      ],
+      kesimpulan: [
+        'Presentation memang kena guna <b>Project Deeplearn bersama AI</b>, supaya faham dan bukan sekadar hafal skrip.'
+      ],
+      banding: {
+        periksa: ['Hafal nota lecture, selalunya sudah faham', 'Tak perlu faham mendalam sangat', 'Lebih baik buat latihan akaun', 'Cara: hafal guna app'],
+        pres: ['Kena hafal skrip', 'Kena faham, kalau tak akan tersekat', 'Bila tersangkut, faham bantu kita cover', 'Cara: Project Deeplearn bersama AI']
+      }
+    };
+
     var JANGAN = [
       { ikon: '🎧', tajuk: 'Audio text to speech', isi: 'Paling mengantuk. Habis satu bab tapi tak ingat apa-apa.', buka: 'audio' },
       { ikon: '📖', tajuk: 'Baca skrip deeplearn', isi: 'Makan masa, anxiety tinggi, terpaksa goreng dalam exam.', buka: 'baca' },
@@ -609,7 +655,12 @@
           '</div>' +
           '<div class="kmp-label"><b>' + k.no + '</b>' + k.label + '</div>' +
         '</button>';
-        hb += '<div>' + (k.terbaik ? '<button class="btn-spm" type="button" data-buka="spm">⚠️ Kesilapan SPM</button>' : '') + '</div>';
+        hb += k.terbaik
+          ? '<div class="ada-butang"><div class="tindan-butang">' +
+              '<button class="btn-spm" type="button" data-buka="spm">⚠️ Kesilapan SPM</button>' +
+              '<button class="btn-spm" type="button" data-buka="pres">🎤 Kelainan untuk Presentation</button>' +
+            '</div></div>'
+          : '<div></div>';
       });
       box.innerHTML = h;
       bawah.innerHTML = hb;
@@ -634,7 +685,8 @@
             '</div>' +
             '<div class="kk-anak">›</div>' +
           '</button>' +
-          (k.terbaik ? '<div class="kk-kaki"><button class="btn-spm" type="button" data-buka="spm">⚠️ Kesilapan besar SPM</button></div>' : '') +
+          (k.terbaik ? '<div class="kk-kaki"><button class="btn-spm" type="button" data-buka="spm">⚠️ Kesilapan besar SPM</button>' +
+            '<button class="btn-spm" type="button" data-buka="pres">🎤 Kelainan untuk Presentation</button></div>' : '') +
         '</article>';
       });
       $('senarai').innerHTML = h;
@@ -697,6 +749,9 @@
         h += '<button class="btn-spm-besar" type="button" data-buka="spm">' +
           '<span class="spm-ikon">⚠️</span><span><b>Kesilapan besar SPM</b><small>Pengalaman cara hafal paling tak produktif</small></span>' +
           '<span class="kk-anak">›</span></button>';
+        h += '<button class="btn-spm-besar" type="button" data-buka="pres">' +
+          '<span class="spm-ikon">🎤</span><span><b>Kelainan untuk Presentation</b><small>Presentation lain daripada periksa</small></span>' +
+          '<span class="kk-anak">›</span></button>';
       }
       return h;
     }
@@ -722,18 +777,55 @@
       return h;
     }
 
+    function htmlPres() {
+      var h = '<div class="h-kepala">' +
+        '<div class="h-ikon">🎤</div>' +
+        '<div class="h-no">Khas untuk presentation</div>' +
+        '<h2 id="h-tajuk">Kelainan untuk Presentation</h2>' +
+        '<div class="h-chip"><span class="chip chip-gagal">Presentation lain daripada periksa</span></div>' +
+      '</div>';
+      h += '<div class="pg">' +
+        '<div class="legenda"><span class="leg"><i class="titik titik-merah"></i>Risiko tersekat</span><span class="leg"><i class="titik titik-biru"></i>Keberkesanan</span></div>' +
+        '<div class="pg-graf">' + PRES.graf.map(function (g) {
+          return '<div class="pg-kmp"><div class="pg-palang">' +
+            '<div class="palang merah" data-nilai="' + g.tersekat + '"><span class="nilai">0</span></div>' +
+            '<div class="palang biru" data-nilai="' + g.berkesan + '"><span class="nilai">0</span></div>' +
+            '</div><div class="pg-label">' + g.label + '</div></div>';
+        }).join('') + '</div>' +
+        '<div class="pg-nota">Skala 0 hingga 10, anggaran sendiri</div>' +
+      '</div>';
+      [['🎤', 'Presentation', PRES.presentation], ['📝', 'Lain daripada periksa', PRES.periksa], ['🎯', 'Kesimpulan', PRES.kesimpulan]].forEach(function (b) {
+        h += '<section class="h-bhg"><h3><span>' + b[0] + '</span>' + b[1] + '</h3><ul>' +
+          b[2].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>';
+      });
+      h += '<section class="h-bhg"><h3><span>⚖️</span>Periksa berbanding presentation</h3><div class="banding">' +
+        '<div class="b-periksa"><h5>Periksa</h5><ul>' + PRES.banding.periksa.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="b-pres"><h5>Presentation</h5><ul>' + PRES.banding.pres.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '</div></section>';
+      return h;
+    }
+
     // Tindanan helaian: setiap helaian dibuka = satu langkah sejarah, jadi butang BACK phone menutupnya
     var tindanan = [];
     var helaian = $('helaian'), lapik = $('lapik'), isi = $('h-isi');
     function lukisHelaian(id) {
       var k = cariKajian(id);
-      helaian.style.setProperty('--aksen', k ? k.aksen : '#f97316');
-      isi.innerHTML = k ? htmlKajian(k) : htmlSpm();
+      helaian.style.setProperty('--aksen', k ? k.aksen : (id === 'pres' ? '#f87171' : '#f97316'));
+      isi.innerHTML = k ? htmlKajian(k) : (id === 'pres' ? htmlPres() : htmlSpm());
+      if (id === 'pres') { // graf presentation naik bila helaian dibuka
+        setTimeout(function () {
+          Array.prototype.forEach.call(isi.querySelectorAll('.pg .palang'), function (p) {
+            var v = +p.getAttribute('data-nilai');
+            p.style.height = (v / SKALA * 100) + '%';
+            kiraNaik(p.querySelector('.nilai'), v, 900);
+          });
+        }, kurangGerak ? 0 : 150);
+      }
       isi.scrollTop = 0;
       isi.classList.remove('masuk'); void isi.offsetWidth; isi.classList.add('masuk');
       $('h-kembali').hidden = tindanan.length < 2;
       Array.prototype.forEach.call(document.querySelectorAll('.kmp'), function (b) {
-        b.classList.toggle('aktif', b.getAttribute('data-buka') === id || (id === 'spm' && b.getAttribute('data-buka') === 'app'));
+        b.classList.toggle('aktif', b.getAttribute('data-buka') === id || ((id === 'spm' || id === 'pres') && b.getAttribute('data-buka') === 'app'));
       });
       helaian.classList.add('buka');
       lapik.classList.add('buka');
