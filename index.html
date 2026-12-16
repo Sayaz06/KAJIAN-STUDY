@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kajian Study</title>
+  <meta name="description" content="Eksperimen cara belajar yang sudah aku uji pada diri sendiri, supaya tak ulang kajian yang sama.">
+  <meta name="theme-color" content="#020617">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kajian Study">
+  <style>
+    /* ══ WARNA & CORAK: sama dengan app phone "Istigfar + Ilmu" (gelap, kad kaca, sempadan kecerunan) ══ */
+    :root {
+      --bg: #020617;
+      --text: #e5e7eb;
+      --subtext: #9ca3af;
+      --border-soft: #1f2937;
+      --border-mid: #4b5563;
+      --grad1: #6366f1;
+      --grad2: #8b5cf6;
+      --merah: #ef4444;
+      --merah-terang: #fca5a5;
+      --biru: #3b82f6;
+      --biru-terang: #93c5fd;
+      --emas: #fbbf24;
+      --hijau: #34d399;
+      --amber: #f59e0b;
+      --tinggi-graf: 190px;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html { background: #000; }
+    body {
+      background: radial-gradient(circle at top, #0b1433 0, #020617 42%, #000 100%) fixed;
+      color: var(--text);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+    }
+    body.kunci-skrol { overflow: hidden; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; text-align: inherit; }
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── Kepala ── */
+    .kepala { display: flex; align-items: center; gap: 12px; padding: 4px 2px 2px; }
+    .kepala-logo { width: 46px; height: 46px; border-radius: 13px; box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35); flex-shrink: 0; }
+    .kepala-teks { flex: 1; min-width: 0; }
+    .kepala h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: 0.04em; line-height: 1.15; }
+    .kepala h1 span {
+      background: linear-gradient(135deg, #a5b4fc, #c4b5fd);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .kepala p { font-size: 0.78rem; color: var(--subtext); margin-top: 2px; line-height: 1.35; }
+    .pil-pasang {
+      flex-shrink: 0; font-size: 0.72rem; font-weight: 700; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid transparent;
+      background-image: linear-gradient(var(--bg), var(--bg)), linear-gradient(135deg, var(--grad1), var(--grad2));
+      background-origin: border-box; background-clip: padding-box, border-box;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+    }
+    .pil-pasang[hidden] { display: none; }
+
+    /* ── Kad asas (kaca gelap) ── */
+    .kad {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      padding: 16px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      position: relative;
+    }
+    .kad h2 { font-size: 1rem; font-weight: 800; letter-spacing: 0.02em; }
+    .kad-sub { font-size: 0.72rem; color: var(--subtext); margin-top: 3px; }
+
+    /* ── Graf (kandungan utama) ── */
+    .kad-graf {
+      overflow: hidden;
+      background:
+        radial-gradient(120% 70% at 50% 0%, rgba(99, 102, 241, 0.16), rgba(99, 102, 241, 0) 60%),
+        rgba(15, 23, 42, 0.92);
+      border-color: rgba(99, 102, 241, 0.28);
+    }
+    .graf-atas { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .pil-kecil {
+      font-size: 0.62rem; font-weight: 700; color: #c4b5fd; padding: 4px 9px; border-radius: 999px;
+      border: 1px solid rgba(139, 92, 246, 0.45); background: rgba(139, 92, 246, 0.12); white-space: nowrap;
+    }
+    .legenda { display: flex; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+    .leg { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; color: #cbd5e1; font-weight: 600; }
+    .titik { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .titik-merah { background: linear-gradient(180deg, var(--merah-terang), var(--merah)); box-shadow: 0 0 10px rgba(239, 68, 68, 0.6); }
+    .titik-biru { background: linear-gradient(180deg, var(--biru-terang), var(--biru)); box-shadow: 0 0 10px rgba(59, 130, 246, 0.6); }
+
+    .graf { position: relative; padding-left: 24px; margin-top: 4px; }
+    .graf-grid { position: absolute; left: 24px; right: 0; top: 46px; height: var(--tinggi-graf); pointer-events: none; }
+    .grid-garis { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(148, 163, 184, 0.13); }
+    .grid-garis.dasar { border-top: 1px solid rgba(148, 163, 184, 0.32); }
+    .grid-label { position: absolute; left: -24px; width: 18px; text-align: right; font-size: 0.58rem; color: #64748b; transform: translateY(-50%); font-variant-numeric: tabular-nums; }
+    .graf-kumpulan { position: relative; display: flex; }
+    .kmp {
+      flex: 1; min-width: 0; position: relative; padding-top: 46px; border-radius: 14px;
+      display: flex; flex-direction: column; align-items: center; transition: background 0.2s ease;
+    }
+    .kmp:active, .kmp.aktif { background: rgba(148, 163, 184, 0.07); }
+    .kmp-palang { height: var(--tinggi-graf); display: flex; align-items: flex-end; gap: 8px; }
+    .palang {
+      width: 26px; height: 0; position: relative; border-radius: 9px 9px 4px 4px;
+      transition: height 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .palang::after {
+      content: ''; position: absolute; top: 3px; bottom: 3px; left: 4px; width: 5px; border-radius: 4px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
+    }
+    .palang.merah {
+      background: linear-gradient(180deg, #fca5a5 0%, #ef4444 40%, #b91c1c 100%);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .palang.biru {
+      background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 40%, #1d4ed8 100%);
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .nilai {
+      position: absolute; top: -21px; left: 50%; transform: translateX(-50%);
+      font-size: 0.78rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .merah .nilai { color: var(--merah-terang); }
+    .biru .nilai { color: var(--biru-terang); }
+    .mahkota {
+      position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+      font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; color: #1c1917; white-space: nowrap;
+      padding: 3px 8px; border-radius: 999px;
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.45);
+    }
+    .kmp-label {
+      margin-top: 9px; font-size: 0.7rem; font-weight: 700; color: #cbd5e1; text-align: center; line-height: 1.3;
+      padding: 0 4px; min-height: 2.6em;
+    }
+    .kmp-label b {
+      display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%;
+      font-size: 0.58rem; margin-right: 4px; vertical-align: 1px;
+      background: rgba(99, 102, 241, 0.25); color: #c7d2fe;
+    }
+    .graf-bawah { display: flex; padding-left: 24px; margin-top: 6px; }
+    .graf-bawah > div { flex: 1; display: flex; justify-content: center; }
+    .btn-spm {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.66rem; font-weight: 800; color: #fecaca;
+      padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+      border: 1px solid transparent;
+      background-image: linear-gradient(#1a0b0b, #1a0b0b), linear-gradient(135deg, #f97316, #ef4444);
+      background-origin: border-box; background-clip: padding-box, border-box;
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.28);
+      transition: transform 0.12s ease;
+    }
+    .btn-spm:active { transform: scale(0.96); }
+    .petunjuk { margin-top: 12px; font-size: 0.7rem; color: var(--subtext); text-align: center; }
+
+    /* ── Cara terbaik ── */
+    .kad-terbaik {
+      border: 1px solid transparent;
+      background-image:
+        linear-gradient(rgba(6, 20, 18, 0.96), rgba(6, 20, 18, 0.96)),
+        linear-gradient(135deg, rgba(52, 211, 153, 0.9), rgba(251, 191, 36, 0.85));
+      background-origin: border-box; background-clip: padding-box, border-box;
+      box-shadow: 0 18px 44px rgba(16, 185, 129, 0.16), 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+    .lencana {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #fde68a; padding: 4px 10px; border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12); border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+    .kad-terbaik h2 { font-size: 1.12rem; margin-top: 10px; color: #ecfdf5; }
+    .kad-terbaik .kad-sub { color: #a7f3d0; opacity: 0.85; }
+    .peraturan { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; counter-reset: p; }
+    .peraturan li {
+      counter-increment: p; position: relative; padding: 10px 12px 10px 42px; border-radius: 12px;
+      background: rgba(52, 211, 153, 0.07); border: 1px solid rgba(52, 211, 153, 0.2);
+      font-size: 0.8rem; line-height: 1.45; color: #d1fae5;
+    }
+    .peraturan li::before {
+      content: counter(p); position: absolute; left: 11px; top: 10px; width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; color: #022c22;
+      background: linear-gradient(135deg, #6ee7b7, #10b981);
+    }
+    .peraturan b { color: #fff; }
+    .hasil { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .hasil span {
+      font-size: 0.68rem; font-weight: 700; color: #bbf7d0; padding: 5px 9px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    /* ── Senarai kajian (kad setiap palang) ── */
+    .tajuk-bahagian { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #64748b; padding: 6px 4px 0; }
+    .senarai { display: flex; flex-direction: column; gap: 10px; }
+    .kk { padding: 0; overflow: hidden; }
+    .kk::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--aksen), transparent);
+    }
+    .kk-utama { display: flex; gap: 12px; width: 100%; padding: 14px 14px 14px 16px; align-items: flex-start; }
+    .kk-utama:active { background: rgba(148, 163, 184, 0.05); }
+    .kk-ikon {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; background: color-mix(in srgb, var(--aksen) 16%, transparent); border: 1px solid color-mix(in srgb, var(--aksen) 40%, transparent);
+    }
+    .kk-isi { flex: 1; min-width: 0; }
+    .kk-atas { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .kk-no { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--aksen); }
+    .kk h3 { font-size: 0.92rem; font-weight: 800; margin-top: 4px; line-height: 1.3; }
+    .kk p { font-size: 0.76rem; color: var(--subtext); margin-top: 4px; line-height: 1.45; }
+    .kk-anak { font-size: 1.3rem; color: #475569; align-self: center; }
+    .chip { font-size: 0.6rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .chip-gagal { color: #fecaca; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .chip-risiko { color: #fde68a; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .chip-terbaik { color: #bbf7d0; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.5); }
+    .chip-bila { color: #cbd5e1; background: rgba(148, 163, 184, 0.1); border: 1px solid rgba(148, 163, 184, 0.25); }
+    .mini { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+    .mini-baris { display: flex; align-items: center; gap: 8px; font-size: 0.64rem; color: #94a3b8; }
+    .mini-baris span { width: 74px; flex-shrink: 0; }
+    .mini-trek { flex: 1; height: 6px; border-radius: 99px; background: rgba(148, 163, 184, 0.12); overflow: hidden; }
+    .mini-trek i { display: block; height: 100%; border-radius: 99px; width: 0; transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .mini-trek i.merah { background: linear-gradient(90deg, #b91c1c, #f87171); }
+    .mini-trek i.biru { background: linear-gradient(90deg, #1d4ed8, #60a5fa); }
+    .mini-baris b { width: 22px; text-align: right; font-size: 0.7rem; font-variant-numeric: tabular-nums; }
+    .mini-baris b.merah { color: var(--merah-terang); }
+    .mini-baris b.biru { color: var(--biru-terang); }
+    .kk-kaki { padding: 0 14px 14px 70px; margin-top: -4px; }
+
+    /* ── Jangan ulang ── */
+    .jangan { list-style: none; margin-top: 10px; display: flex; flex-direction: column; }
+    .jangan li + li { border-top: 1px solid rgba(31, 41, 55, 0.9); }
+    .jangan button { width: 100%; display: flex; align-items: center; gap: 11px; padding: 11px 2px; }
+    .jangan button:active { background: rgba(148, 163, 184, 0.05); }
+    .j-ikon {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.28);
+    }
+    .j-teks { flex: 1; min-width: 0; }
+    .j-teks b { display: block; font-size: 0.82rem; }
+    .j-teks small { display: block; font-size: 0.7rem; color: var(--subtext); margin-top: 2px; line-height: 1.4; }
+    .j-anak { color: #475569; font-size: 1.15rem; }
+
+    .kaki { text-align: center; font-size: 0.66rem; color: #475569; padding: 6px 0 0; }
+
+    /* ── Helaian bawah (butiran kajian) ── */
+    .lapik {
+      position: fixed; inset: 0; z-index: 40; background: rgba(2, 6, 23, 0.62);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .lapik.buka { opacity: 1; pointer-events: auto; }
+    .helaian {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; margin: 0 auto; max-width: 480px;
+      max-height: 90vh; max-height: 90dvh; display: flex; flex-direction: column;
+      background: linear-gradient(180deg, #0f172a 0%, #020617 100%);
+      border: 1px solid var(--border-soft); border-bottom: none; border-radius: 24px 24px 0 0;
+      box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.7);
+      transform: translateY(105%); transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+      visibility: hidden;
+    }
+    .helaian.buka { transform: translateY(0); visibility: visible; }
+    .helaian::before {
+      content: ''; position: absolute; left: 18%; right: 18%; top: -1px; height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--aksen, #8b5cf6), transparent);
+    }
+    .h-atas { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 2px; flex-shrink: 0; }
+    .pemegang { position: absolute; left: 50%; top: 8px; width: 40px; height: 4px; border-radius: 4px; background: #334155; transform: translateX(-50%); }
+    .h-btn {
+      width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: #cbd5e1; background: rgba(148, 163, 184, 0.1); border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .h-btn[hidden] { visibility: hidden; display: flex; }
+    .h-isi {
+      overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      padding: 4px 18px calc(26px + env(safe-area-inset-bottom));
+    }
+    .h-isi.masuk { animation: masuk 0.28s ease; }
+    @keyframes masuk { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .h-kepala { text-align: center; padding: 2px 4px 4px; }
+    .h-ikon {
+      width: 58px; height: 58px; margin: 0 auto; border-radius: 18px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; background: color-mix(in srgb, var(--aksen) 16%, transparent); border: 1px solid color-mix(in srgb, var(--aksen) 45%, transparent);
+      box-shadow: 0 10px 30px color-mix(in srgb, var(--aksen) 25%, transparent);
+    }
+    .h-no { margin-top: 10px; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--aksen); }
+    .h-kepala h2 { font-size: 1.15rem; font-weight: 800; margin-top: 4px; line-height: 1.3; }
+    .h-chip { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 9px; }
+    .h-skor { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .skor { border-radius: 14px; padding: 10px 12px; }
+    .skor.merah { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .skor.biru { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.35); }
+    .skor small { display: block; font-size: 0.64rem; color: #cbd5e1; font-weight: 700; }
+    .skor b { font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .skor.merah b { color: var(--merah-terang); }
+    .skor.biru b { color: var(--biru-terang); }
+    .skor b span { font-size: 0.72rem; color: #64748b; font-weight: 700; }
+    .skor-trek { height: 5px; border-radius: 99px; background: rgba(148, 163, 184, 0.14); margin-top: 6px; overflow: hidden; }
+    .skor-trek i { display: block; height: 100%; border-radius: 99px; }
+    .skor.merah .skor-trek i { background: linear-gradient(90deg, #b91c1c, #f87171); }
+    .skor.biru .skor-trek i { background: linear-gradient(90deg, #1d4ed8, #60a5fa); }
+    .h-bhg { margin-top: 18px; }
+    .h-bhg h3 { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.02em; color: #e2e8f0; }
+    .h-bhg h3 span {
+      width: 26px; height: 26px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+      background: rgba(148, 163, 184, 0.1); border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .h-bhg > ul, .h-bhg > ol { list-style: none; margin-top: 9px; display: flex; flex-direction: column; gap: 7px; }
+    .h-bhg > ul > li, .h-bhg > ol > li {
+      position: relative; font-size: 0.82rem; line-height: 1.55; color: #cbd5e1; padding: 10px 12px 10px 28px;
+      background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border-soft); border-radius: 12px;
+    }
+    .h-bhg > ul > li::before {
+      content: ''; position: absolute; left: 12px; top: 17px; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--aksen); box-shadow: 0 0 8px var(--aksen);
+    }
+    .h-bhg > ol { counter-reset: n; }
+    .h-bhg > ol > li { counter-increment: n; padding-left: 38px; }
+    .h-bhg > ol > li::before {
+      content: counter(n); position: absolute; left: 10px; top: 10px; width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 800; color: #022c22;
+      background: linear-gradient(135deg, #6ee7b7, #10b981);
+    }
+    .h-bhg li b { color: #f8fafc; }
+    .btn-spm-besar {
+      margin-top: 20px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 14px; border-radius: 16px;
+      border: 1px solid transparent; text-align: left;
+      background-image: linear-gradient(#1a0b0b, #1a0b0b), linear-gradient(135deg, #f97316, #ef4444);
+      background-origin: border-box; background-clip: padding-box, border-box;
+      box-shadow: 0 12px 30px rgba(239, 68, 68, 0.25);
+    }
+    .btn-spm-besar .spm-ikon { font-size: 1.4rem; }
+    .btn-spm-besar b { display: block; font-size: 0.9rem; color: #fee2e2; }
+    .btn-spm-besar small { display: block; font-size: 0.7rem; color: #fca5a5; margin-top: 2px; }
+    .btn-spm-besar .kk-anak { margin-left: auto; color: #fca5a5; }
+
+    /* ── Kesilapan SPM: garis masa ── */
+    .garis-masa { position: relative; margin-top: 12px; padding-left: 22px; }
+    .garis-masa::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, #f97316, #ef4444 60%, #7f1d1d); border-radius: 2px; }
+    .gm { position: relative; padding: 0 0 14px 8px; }
+    .gm::before {
+      content: ''; position: absolute; left: -20px; top: 4px; width: 12px; height: 12px; border-radius: 50%;
+      background: #020617; border: 2px solid #f97316; box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+    }
+    .gm.jaya::before { border-color: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.6); }
+    .gm.akhir::before { border-color: #ef4444; background: #ef4444; }
+    .gm-tanda { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #fdba74; }
+    .gm h4 { font-size: 0.88rem; font-weight: 800; margin-top: 2px; }
+    .gm p { font-size: 0.8rem; color: #cbd5e1; line-height: 1.5; margin-top: 3px; }
+    .gm-besar { font-size: 2rem; font-weight: 900; line-height: 1.1; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .gm.jaya .gm-besar { color: #6ee7b7; text-shadow: 0 0 18px rgba(52, 211, 153, 0.45); }
+    .gm.akhir .gm-besar { color: #fca5a5; text-shadow: 0 0 18px rgba(239, 68, 68, 0.45); }
+    .banding { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .banding > div { border-radius: 14px; padding: 11px 11px 12px; }
+    .banding .b-spm { background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .banding .b-sem { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .banding h5 { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; }
+    .b-spm h5 { color: #fca5a5; }
+    .b-sem h5 { color: #6ee7b7; }
+    .banding ul { list-style: none; margin-top: 7px; display: flex; flex-direction: column; gap: 6px; }
+    .banding li { font-size: 0.72rem; line-height: 1.4; color: #cbd5e1; padding-left: 14px; position: relative; }
+    .banding li::before { position: absolute; left: 0; top: 0; font-size: 0.7rem; }
+    .b-spm li::before { content: '✕'; color: #f87171; }
+    .b-sem li::before { content: '✓'; color: #34d399; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .palang, .mini-trek i, .helaian, .lapik { transition: none; }
+      .h-isi.masuk { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="kepala">
+      <img class="kepala-logo" src="icon-192.png" alt="">
+      <div class="kepala-teks">
+        <h1><span>Kajian</span> Study</h1>
+        <p>Eksperimen cara belajar ke atas diri sendiri</p>
+      </div>
+      <button id="btn-pasang" class="pil-pasang" type="button" hidden>Pasang</button>
+    </header>
+
+    <!-- ══ GRAF: kandungan utama ══ -->
+    <section class="kad kad-graf" aria-label="Graf eksperimen">
+      <div class="graf-atas">
+        <div>
+          <h2>Graf eksperimen</h2>
+          <div class="kad-sub">Skala 0 hingga 10, anggaran sendiri</div>
+        </div>
+        <span class="pil-kecil" id="pil-bil">3 cara diuji</span>
+      </div>
+      <div class="legenda">
+        <span class="leg"><i class="titik titik-merah"></i>Tahap mengantuk</span>
+        <span class="leg"><i class="titik titik-biru"></i>Keberkesanan</span>
+      </div>
+      <div class="graf">
+        <div class="graf-grid" id="graf-grid"></div>
+        <div class="graf-kumpulan" id="graf-kumpulan"></div>
+      </div>
+      <div class="graf-bawah" id="graf-bawah"></div>
+      <div class="petunjuk">Tekan palang untuk baca kajian penuh</div>
+    </section>
+
+    <!-- ══ CARA TERBAIK ══ -->
+    <section class="kad kad-terbaik" aria-label="Cara terbaik">
+      <span class="lencana">🏆 Cara terbaik aku</span>
+      <h2>Hafal guna app, ikut kiraan app</h2>
+      <div class="kad-sub">Dijumpai pada semester 2. Inilah cara yang aku teruskan.</div>
+      <ol class="peraturan">
+        <li><b>5 kali BM, 5 kali BI, kemudian fasa recall.</b> Hafal ikut kiraan app sahaja.</li>
+        <li><b>Jangan hafal melebihi had.</b> Cukup apa yang app minta.</li>
+        <li><b>Jangan ulang bab itu selagi belum masuk SR.</b> Ulang awal hanya makan masa bab lain.</li>
+        <li><b>Bab baru dahulu.</b> Dahulukan bab baru (lecture) berbanding SR.</li>
+      </ol>
+      <div class="hasil">
+        <span>⏱️ Paling produktif</span>
+        <span>😌 Anxiety turun</span>
+        <span>🗓️ Ada masa untuk aktiviti lain</span>
+      </div>
+    </section>
+
+    <!-- ══ BUTIRAN SETIAP PALANG ══ -->
+    <div class="tajuk-bahagian">Kajian yang sudah dibuat</div>
+    <div class="senarai" id="senarai"></div>
+
+    <!-- ══ JANGAN ULANG ══ -->
+    <section class="kad" aria-label="Sudah diuji, jangan ulang">
+      <h2>🚫 Sudah diuji, jangan ulang</h2>
+      <div class="kad-sub">Cara yang sudah terbukti tak sesuai dengan aku</div>
+      <ul class="jangan" id="jangan"></ul>
+    </section>
+
+    <div class="kaki">Kajian peribadi · dikemas kini 16 Dis 2026</div>
+  </div>
+
+  <!-- ══ HELAIAN BAWAH ══ -->
+  <div class="lapik" id="lapik"></div>
+  <div class="helaian" id="helaian" role="dialog" aria-modal="true" aria-labelledby="h-tajuk">
+    <div class="pemegang"></div>
+    <div class="h-atas">
+      <button class="h-btn" id="h-kembali" type="button" aria-label="Kembali" hidden>←</button>
+      <button class="h-btn" id="h-tutup" type="button" aria-label="Tutup">✕</button>
+    </div>
+    <div class="h-isi" id="h-isi"></div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // ═══ DATA KAJIAN ═══
+    // Nilai 0 hingga 10. merah = tahap mengantuk, biru = keberkesanan (ingat lama + jimat masa).
+    var SKALA = 10;
+    var KAJIAN = [
+      {
+        id: 'audio', no: 1, ikon: '🎧', aksen: '#a78bfa',
+        nama: 'Study guna audio text to speech',
+        label: 'Audio text to speech',
+        bila: 'Minggu pertama kuliah',
+        mengantuk: 10, berkesan: 2,
+        keputusan: ['gagal', '❌ Tak sesuai'],
+        ringkas: 'Paling mengantuk. Habis satu bab Law, tapi tak ingat apa-apa.',
+        bahagian: [
+          { ikon: '🤔', tajuk: 'Kenapa cuba', isi: [
+            'Sebahagian orang kata mereka cepat belajar guna audio, contohnya Azri Walter.',
+            'Text to speech ada suara perempuan yang sebijik macam perempuan Malaysia sedang bercakap. Mula-mula aku ingat boleh tahan mengantuk. Rupa-rupanya secomel mana pun suara itu, kalau isinya kuliah dan dalam bentuk audio, <b>tetap mengantuk</b>.'
+          ] },
+          { ikon: '⚡', tajuk: 'Kesan', isi: [
+            '<b>Inilah cara yang paling mengantuk.</b>',
+            'Minggu pertama kuliah, aku berjaya habiskan text to speech untuk satu bab, iaitu bab Law. Tapi memang tak ingat apa-apa. Isinya hanya melekat bila aku mula menghafal guna Kindle.'
+          ] },
+          { ikon: '📖', tajuk: 'Pengalaman', isi: [
+            'Mula-mula dengar sambil tengok slide. Tengok-tengok, mengantuk. Satu slide terasa sangat lama. Setiap kali nak pergi ke slide lain, rasa nak berehat, nak main game. Mudah terganggu sebab terasa sudah dengar lama sangat walaupun baru satu slide, sebab skripnya deeplearn.',
+            'Kedua, ada cadangan supaya dengar sambil baca skrip text to speech, kononnya untuk tahan mengantuk dan lebih konsisten. Sudah cuba, <b>hasilnya sama juga</b>.'
+          ] },
+          { ikon: '🎯', tajuk: 'Kesimpulan', isi: [
+            '<b>Tak sesuai dengan aku.</b>',
+            'Study guna audio ialah cara paling mengantuk. Serapan dan daya kekal dalam otak tak tahan lama seperti membaca.',
+            'Perlu tahan mengantuk lebih kuat berbanding membaca skrip deeplearn.'
+          ] }
+        ]
+      },
+      {
+        id: 'baca', no: 2, ikon: '📖', aksen: '#fbbf24',
+        nama: 'Study guna membaca skrip deeplearn',
+        label: 'Baca skrip deeplearn',
+        bila: 'Last exam semester 1',
+        mengantuk: 8, berkesan: 5,
+        keputusan: ['risiko', '⚠️ Berisiko'],
+        ringkas: 'Ada yang masuk otak, tapi tak pasti, makan masa dan penuh anxiety.',
+        bahagian: [
+          { ikon: '🤔', tajuk: 'Kenapa cuba', isi: [
+            'Masa semester 1, aku cari pelbagai cara study, tapi memang sudah terlambat. Nak hafal, memang tiada masa.',
+            'Antara cara yang aku dapati tak berkesan: <b>tulis banyak kali sampai ingat</b>. Siap buat satu app untuk taip banyak kali dan satu app untuk isi kotak kosong. Akhirnya benda itu tak kekal lama dalam otak, dan ambil masa lama gila berbanding cara menghafal sekarang.'
+          ] },
+          { ikon: '📖', tajuk: 'Pengalaman', isi: [
+            'Cara ini aku buat masa last exam semester 1. Kesannya kau takkan tahu sama ada ia sudah masuk otak. Kadang-kadang anxiety sebab sebelum periksa rasa macam tak tahu apa-apa dalam bab itu. Tapi kadang-kadang jawapan yang kau tulis tepat, sebab ia sudah ada dalam kepala.',
+            'Banyak kekurangan dan risiko besar. Makan banyak gila masa dalam periksa sebab terpaksa <b>goreng</b>: keluarkan semua yang otak fikir termasuk jawapan yang rasa kurang tepat, dan tulis panjang lebar sebab tak tahu point mana yang kena.',
+            'Cara ini pun mengantuk. Aku tak mengantuk masa exam itu sebab cara ini menghasilkan anxiety, dan anxiety paling tinggi bila tarikh exam besar makin dekat. Jadi 100% ubat tahan mengantuk <b>bukan datang dari method ini</b>, tapi sebab takut tak lulus. Ia takkan jadi kalau exam lambat lagi.',
+            'Walaupun dapat ubat tahan mengantuk itu, tetap mengantuk. Hari biasa tak boleh tahan walaupun tryhard. Bila dekat periksa besar boleh tahan, tapi rasa masa menahan itu <b>sangat perit</b>.'
+          ] },
+          { ikon: '🎯', tajuk: 'Kesimpulan', isi: [
+            'Ada kesan, tapi tak pasti apa yang sudah masuk.',
+            'Makan masa, berisiko, dan tahan mengantuk hanya kerana takut tak lulus.'
+          ] }
+        ]
+      },
+      {
+        id: 'app', no: 3, ikon: '📱', aksen: '#34d399',
+        nama: 'Hafal guna app, ikut kiraan app',
+        label: 'Hafal guna app',
+        bila: 'Semester 2',
+        mengantuk: 3, berkesan: 10,
+        terbaik: true,
+        keputusan: ['terbaik', '🏆 Terbaik'],
+        ringkas: 'Berkesan gila. Paling jimat masa dan anxiety turun.',
+        bahagian: [
+          { ikon: '📏', tajuk: 'Cara', bernombor: true, isi: [
+            'Hafal ikut kiraan app sahaja: <b>5 kali BM, 5 kali BI</b>, kemudian <b>fasa recall</b>.',
+            'Jangan hafal sampai melebihi had.',
+            'Jangan sesekali ulang hafal bab itu selagi ia belum masuk SR, sebab ia akan ambil masa bab lain.',
+            'Dahulukan bab baru (lecture) berbanding SR.'
+          ] },
+          { ikon: '📖', tajuk: 'Pengalaman', isi: [
+            'Cara ini memang <b>berkesan gila-gila</b>.',
+            'Paling produktif dari segi masa dan penurunan tahap anxiety.',
+            'Boleh buat aktiviti lain juga dalam sehari, tanpa menggadaikan masa lain semata-mata untuk study.'
+          ] },
+          { ikon: '🎯', tajuk: 'Kesimpulan', isi: [
+            '<b>Inilah cara terbaik aku study.</b> Teruskan, dan jangan ulang kajian lama.'
+          ] }
+        ]
+      }
+    ];
+
+    // Butang pada palang ketiga: pengalaman cara hafal paling tak produktif (kesilapan besar SPM)
+    var SPM = {
+      garisMasa: [
+        { tanda: 'Tingkatan 4', tajuk: 'Nak belajar betul-betul', isi: 'Aku rancang nak belajar betul-betul untuk SPM.' },
+        { tanda: 'Cara 1', tajuk: 'Hafal satu bab sampai lekat', isi: 'Aku hafal dan hafal. Kalau lupa, terus hafal lagi. Akibatnya aku tak boleh pergi ke bab seterusnya.' },
+        { tanda: 'Periksa pertama', besar: '98', isi: 'markah. Nampak macam berjaya.', kelas: 'jaya' },
+        { tanda: 'Periksa pertengahan tahun', tajuk: 'Mula ketinggalan', isi: 'Hafalan fokus pada satu bab, bab lain tertinggal.' },
+        { tanda: 'Cara 2', tajuk: 'Hanya membaca', isi: 'Setiap hari berjam-jam membaca. Baca dan baca, sampai tak buat benda lain dan tak bergaul langsung.' },
+        { tanda: 'Keputusan SPM', besar: '5A', isi: 'Padahal aku boleh dapat straight A tanpa menggadaikan seharian hanya untuk belajar satu perkara.', kelas: 'akhir' }
+      ],
+      sepatutnya: [
+        'Boleh dapat straight A tanpa menggadaikan seharian untuk belajar.',
+        'Patut <b>bersukan</b>.',
+        'Patut <b>tingkatkan kosa kata</b> dan perkara lain juga.'
+      ],
+      banding: {
+        spm: ['Hafal satu bab sampai lekat', 'Baca berjam-jam setiap hari', 'Tiada masa untuk hidup', 'Hasil: 5A'],
+        sem: ['Hafal ikut kiraan app, tak lebih had', 'Bab baru dahulu, ulang ikut SR', 'Ada masa untuk aktiviti lain', 'Hasil: paling produktif']
+      }
+    };
+
+    var JANGAN = [
+      { ikon: '🎧', tajuk: 'Audio text to speech', isi: 'Paling mengantuk. Habis satu bab tapi tak ingat apa-apa.', buka: 'audio' },
+      { ikon: '📖', tajuk: 'Baca skrip deeplearn', isi: 'Makan masa, anxiety tinggi, terpaksa goreng dalam exam.', buka: 'baca' },
+      { ikon: '✍️', tajuk: 'Tulis atau taip banyak kali sampai ingat', isi: 'Tak kekal lama dalam otak dan ambil masa lama gila (semester 1).', buka: 'baca' },
+      { ikon: '🔁', tajuk: 'Hafal satu bab sampai lekat', isi: 'Bab lain tertinggal (SPM).', buka: 'spm' },
+      { ikon: '📚', tajuk: 'Membaca berjam-jam setiap hari', isi: 'Gadai seharian, akhirnya hanya 5A (SPM).', buka: 'spm' }
+    ];
+
+    // ═══ BANTUAN ═══
+    function $(id) { return document.getElementById(id); }
+    var kurangGerak = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function cariKajian(id) { for (var i = 0; i < KAJIAN.length; i++) if (KAJIAN[i].id === id) return KAJIAN[i]; return null; }
+    function teksBiasa(h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent; }
+    function chip(k) { return '<span class="chip chip-' + k[0] + '">' + k[1] + '</span>'; }
+
+    // ═══ GRAF ═══
+    function lukisGrid() {
+      var g = $('graf-grid'), h = '';
+      for (var v = 0; v <= SKALA; v += 2) {
+        var atas = (1 - v / SKALA) * 100;
+        h += '<div class="grid-garis' + (v === 0 ? ' dasar' : '') + '" style="top:' + atas + '%"></div>';
+        h += '<div class="grid-label" style="top:' + atas + '%">' + v + '</div>';
+      }
+      g.innerHTML = h;
+    }
+    function lukisGraf() {
+      var box = $('graf-kumpulan'), bawah = $('graf-bawah'), h = '', hb = '';
+      KAJIAN.forEach(function (k) {
+        h += '<button class="kmp" type="button" data-buka="' + k.id + '" aria-label="Palang ' + k.no + ': ' + k.label +
+          '. Tahap mengantuk ' + k.mengantuk + ' daripada ' + SKALA + ', keberkesanan ' + k.berkesan + ' daripada ' + SKALA + '.">' +
+          (k.terbaik ? '<span class="mahkota">👑 TERBAIK</span>' : '') +
+          '<div class="kmp-palang">' +
+            '<div class="palang merah" data-nilai="' + k.mengantuk + '"><span class="nilai">0</span></div>' +
+            '<div class="palang biru" data-nilai="' + k.berkesan + '"><span class="nilai">0</span></div>' +
+          '</div>' +
+          '<div class="kmp-label"><b>' + k.no + '</b>' + k.label + '</div>' +
+        '</button>';
+        hb += '<div>' + (k.terbaik ? '<button class="btn-spm" type="button" data-buka="spm">⚠️ Kesilapan SPM</button>' : '') + '</div>';
+      });
+      box.innerHTML = h;
+      bawah.innerHTML = hb;
+      $('pil-bil').textContent = KAJIAN.length + ' cara diuji';
+    }
+
+    // ═══ KAD SETIAP PALANG ═══
+    function miniBaris(nama, kelas, v) {
+      return '<div class="mini-baris"><span>' + nama + '</span><div class="mini-trek"><i class="' + kelas + '" data-lebar="' + (v / SKALA * 100) + '"></i></div><b class="' + kelas + '">' + v + '</b></div>';
+    }
+    function lukisSenarai() {
+      var h = '';
+      KAJIAN.forEach(function (k) {
+        h += '<article class="kad kk" style="--aksen:' + k.aksen + '">' +
+          '<button class="kk-utama" type="button" data-buka="' + k.id + '">' +
+            '<div class="kk-ikon">' + k.ikon + '</div>' +
+            '<div class="kk-isi">' +
+              '<div class="kk-atas"><span class="kk-no">Palang ' + k.no + '</span>' + chip(k.keputusan) + '<span class="chip chip-bila">' + k.bila + '</span></div>' +
+              '<h3>' + k.nama + '</h3>' +
+              '<p>' + k.ringkas + '</p>' +
+              '<div class="mini">' + miniBaris('Mengantuk', 'merah', k.mengantuk) + miniBaris('Keberkesanan', 'biru', k.berkesan) + '</div>' +
+            '</div>' +
+            '<div class="kk-anak">›</div>' +
+          '</button>' +
+          (k.terbaik ? '<div class="kk-kaki"><button class="btn-spm" type="button" data-buka="spm">⚠️ Kesilapan besar SPM</button></div>' : '') +
+        '</article>';
+      });
+      $('senarai').innerHTML = h;
+    }
+    function lukisJangan() {
+      $('jangan').innerHTML = JANGAN.map(function (j) {
+        return '<li><button type="button" data-buka="' + j.buka + '">' +
+          '<span class="j-ikon">' + j.ikon + '</span>' +
+          '<span class="j-teks"><b>' + j.tajuk + '</b><small>' + j.isi + '</small></span>' +
+          '<span class="j-anak">›</span></button></li>';
+      }).join('');
+    }
+
+    // ═══ ANIMASI MASUK ═══
+    function kiraNaik(el, sasaran, ms) {
+      if (kurangGerak) { el.textContent = sasaran; return; }
+      var mula = null;
+      function langkah(t) {
+        if (mula === null) mula = t;
+        var p = Math.min(1, (t - mula) / ms);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(sasaran * e);
+        if (p < 1) requestAnimationFrame(langkah);
+      }
+      requestAnimationFrame(langkah);
+    }
+    function hidupkan() {
+      var semua = document.querySelectorAll('.palang');
+      Array.prototype.forEach.call(semua, function (p, i) {
+        var v = +p.getAttribute('data-nilai');
+        var tunda = kurangGerak ? 0 : 120 + Math.floor(i / 2) * 140 + (i % 2) * 60;
+        setTimeout(function () {
+          p.style.height = (v / SKALA * 100) + '%';
+          kiraNaik(p.querySelector('.nilai'), v, 1000);
+        }, tunda);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.mini-trek i'), function (i, n) {
+        setTimeout(function () { i.style.width = i.getAttribute('data-lebar') + '%'; }, kurangGerak ? 0 : 400 + n * 60);
+      });
+    }
+
+    // ═══ HELAIAN BAWAH ═══
+    function htmlKajian(k) {
+      var h = '<div class="h-kepala">' +
+        '<div class="h-ikon">' + k.ikon + '</div>' +
+        '<div class="h-no">Palang ' + k.no + '</div>' +
+        '<h2 id="h-tajuk">' + k.nama + '</h2>' +
+        '<div class="h-chip">' + chip(k.keputusan) + '<span class="chip chip-bila">' + k.bila + '</span></div>' +
+      '</div>';
+      h += '<div class="h-skor">' +
+        '<div class="skor merah"><small>Tahap mengantuk</small><b>' + k.mengantuk + '<span> / ' + SKALA + '</span></b><div class="skor-trek"><i style="width:' + (k.mengantuk / SKALA * 100) + '%"></i></div></div>' +
+        '<div class="skor biru"><small>Keberkesanan</small><b>' + k.berkesan + '<span> / ' + SKALA + '</span></b><div class="skor-trek"><i style="width:' + (k.berkesan / SKALA * 100) + '%"></i></div></div>' +
+      '</div>';
+      k.bahagian.forEach(function (b) {
+        var tag = b.bernombor ? 'ol' : 'ul';
+        h += '<section class="h-bhg"><h3><span>' + b.ikon + '</span>' + b.tajuk + '</h3><' + tag + '>' +
+          b.isi.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</' + tag + '></section>';
+      });
+      if (k.terbaik) {
+        h += '<button class="btn-spm-besar" type="button" data-buka="spm">' +
+          '<span class="spm-ikon">⚠️</span><span><b>Kesilapan besar SPM</b><small>Pengalaman cara hafal paling tak produktif</small></span>' +
+          '<span class="kk-anak">›</span></button>';
+      }
+      return h;
+    }
+    function htmlSpm() {
+      var h = '<div class="h-kepala">' +
+        '<div class="h-ikon">⚠️</div>' +
+        '<div class="h-no">Bandingan palang 3</div>' +
+        '<h2 id="h-tajuk">Kesilapan besar SPM</h2>' +
+        '<div class="h-chip"><span class="chip chip-gagal">Cara hafal paling tak produktif</span></div>' +
+      '</div>';
+      h += '<section class="h-bhg"><h3><span>🕰️</span>Apa yang berlaku</h3><div class="garis-masa">' +
+        SPM.garisMasa.map(function (g) {
+          return '<div class="gm' + (g.kelas ? ' ' + g.kelas : '') + '"><div class="gm-tanda">' + g.tanda + '</div>' +
+            (g.besar ? '<div class="gm-besar">' + g.besar + '</div>' : '<h4>' + g.tajuk + '</h4>') +
+            '<p>' + g.isi + '</p></div>';
+        }).join('') + '</div></section>';
+      h += '<section class="h-bhg"><h3><span>💡</span>Sepatutnya</h3><ul>' +
+        SPM.sepatutnya.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></section>';
+      h += '<section class="h-bhg"><h3><span>⚖️</span>SPM berbanding semester 2</h3><div class="banding">' +
+        '<div class="b-spm"><h5>SPM</h5><ul>' + SPM.banding.spm.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="b-sem"><h5>Semester 2</h5><ul>' + SPM.banding.sem.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
+      '</div></section>';
+      return h;
+    }
+
+    // Tindanan helaian: setiap helaian dibuka = satu langkah sejarah, jadi butang BACK phone menutupnya
+    var tindanan = [];
+    var helaian = $('helaian'), lapik = $('lapik'), isi = $('h-isi');
+    function lukisHelaian(id) {
+      var k = cariKajian(id);
+      helaian.style.setProperty('--aksen', k ? k.aksen : '#f97316');
+      isi.innerHTML = k ? htmlKajian(k) : htmlSpm();
+      isi.scrollTop = 0;
+      isi.classList.remove('masuk'); void isi.offsetWidth; isi.classList.add('masuk');
+      $('h-kembali').hidden = tindanan.length < 2;
+      Array.prototype.forEach.call(document.querySelectorAll('.kmp'), function (b) {
+        b.classList.toggle('aktif', b.getAttribute('data-buka') === id || (id === 'spm' && b.getAttribute('data-buka') === 'app'));
+      });
+      helaian.classList.add('buka');
+      lapik.classList.add('buka');
+      document.body.classList.add('kunci-skrol');
+      setTimeout(function () { try { $('h-tutup').focus({ preventScroll: true }); } catch (e) {} }, 50);
+    }
+    function tutupHelaian() {
+      helaian.classList.remove('buka');
+      lapik.classList.remove('buka');
+      document.body.classList.remove('kunci-skrol');
+      Array.prototype.forEach.call(document.querySelectorAll('.kmp.aktif'), function (b) { b.classList.remove('aktif'); });
+    }
+    function buka(id) {
+      if (tindanan.length && tindanan[tindanan.length - 1] === id) return;
+      tindanan.push(id);
+      try { history.pushState({ kajian: tindanan.length }, ''); } catch (e) {}
+      lukisHelaian(id);
+    }
+    window.addEventListener('popstate', function (e) {
+      var d = (e.state && e.state.kajian) || 0;
+      if (d >= tindanan.length) return;
+      tindanan.length = d;
+      if (d) lukisHelaian(tindanan[d - 1]); else tutupHelaian();
+    });
+    function tutupSemua() {
+      if (!tindanan.length) { tutupHelaian(); return; }
+      var n = tindanan.length;
+      history.go(-n);
+    }
+    $('h-tutup').addEventListener('click', tutupSemua);
+    lapik.addEventListener('click', tutupSemua);
+    $('h-kembali').addEventListener('click', function () { history.back(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && tindanan.length) tutupSemua(); });
+
+    // Semua butang yang ada data-buka (palang, kad, senarai jangan ulang, butang SPM)
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-buka]') : null;
+      if (!b) return;
+      buka(b.getAttribute('data-buka'));
+    });
+
+    // ═══ PASANG APP ═══
+    var tundaPasang = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      tundaPasang = e;
+      $('btn-pasang').hidden = false;
+    });
+    $('btn-pasang').addEventListener('click', function () {
+      if (!tundaPasang) return;
+      tundaPasang.prompt();
+      tundaPasang.userChoice.then(function () { tundaPasang = null; $('btn-pasang').hidden = true; });
+    });
+    window.addEventListener('appinstalled', function () { $('btn-pasang').hidden = true; });
+
+    // ═══ MULA ═══
+    lukisGrid();
+    lukisGraf();
+    lukisSenarai();
+    lukisJangan();
+    requestAnimationFrame(function () { requestAnimationFrame(hidupkan); });
+    window.__kajian = { KAJIAN: KAJIAN, SPM: SPM, teksBiasa: teksBiasa };
+  })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    }
+  </script>
+</body>
+</html>
