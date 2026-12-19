@@ -401,6 +401,62 @@
     .pg-label { font-size: 0.7rem; font-weight: 700; color: #cbd5e1; text-align: center; line-height: 1.3; margin-top: 9px; padding: 0 4px; }
     .pg-nota { font-size: 0.64rem; color: #64748b; text-align: center; margin-top: 8px; }
 
+    /* ── Kajian jogging (19 Dis): aktiviti fizikal setiap hari ── */
+    .kad-jogging {
+      border: 1px solid transparent;
+      background-image:
+        linear-gradient(rgba(4, 19, 22, 0.96), rgba(4, 19, 22, 0.96)),
+        linear-gradient(135deg, rgba(52, 211, 153, 0.9), rgba(34, 211, 238, 0.8));
+      background-origin: border-box; background-clip: padding-box, border-box;
+      box-shadow: 0 18px 44px rgba(16, 185, 129, 0.14), 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+    .lencana-jog { color: #a7f3d0; background: rgba(16, 185, 129, 0.12); border-color: rgba(52, 211, 153, 0.45); }
+    .kad-jogging h2 { font-size: 1.08rem; margin-top: 10px; color: #ecfeff; }
+    .kad-jogging .kad-sub { color: #a5f3fc; opacity: 0.85; line-height: 1.45; }
+    .jg-tekan { display: block; width: 100%; border-radius: 16px; transition: transform 0.12s ease; }
+    .jg-tekan:active, .btn-jog:active { transform: scale(0.98); }
+    .jg-tekan .pg { margin-top: 12px; }
+    .palang.kelabu {
+      background: linear-gradient(180deg, #cbd5e1 0%, #64748b 45%, #334155 100%);
+      box-shadow: 0 0 14px rgba(148, 163, 184, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .palang.hijau {
+      background: linear-gradient(180deg, #6ee7b7 0%, #10b981 40%, #047857 100%);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .kelabu .nilai { color: #cbd5e1; }
+    .hijau .nilai { color: #6ee7b7; }
+    .titik-kelabu { background: linear-gradient(180deg, #cbd5e1, #64748b); }
+    .titik-hijau { background: linear-gradient(180deg, #6ee7b7, #10b981); box-shadow: 0 0 10px rgba(16, 185, 129, 0.6); }
+    .jg-arah { color: #6ee7b7; font-weight: 900; }
+    .jg-amaran {
+      margin-top: 10px; font-size: 0.74rem; line-height: 1.45; color: #fde68a; padding: 9px 11px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .btn-jog {
+      margin-top: 12px; width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px;
+      border: 1px solid transparent; text-align: left; transition: transform 0.12s ease;
+      background-image: linear-gradient(#04130f, #04130f), linear-gradient(135deg, #34d399, #22d3ee);
+      background-origin: border-box; background-clip: padding-box, border-box;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.2);
+    }
+    .btn-jog .jg-ikon { font-size: 1.3rem; }
+    .btn-jog b { display: block; font-size: 0.86rem; color: #d1fae5; }
+    .btn-jog small { display: block; font-size: 0.7rem; color: #6ee7b7; margin-top: 2px; }
+    .btn-jog .kk-anak { margin-left: auto; color: #6ee7b7; }
+    .banding .b-paksa { background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); }
+    .banding .b-jog { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .b-paksa h5 { color: #fca5a5; }
+    .b-jog h5 { color: #6ee7b7; }
+    .b-paksa li::before { content: '✕'; color: #f87171; }
+    .b-jog li::before { content: '✓'; color: #34d399; }
+    .jg-sijil {
+      margin-top: 18px; display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px;
+      background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.42);
+      font-size: 0.86rem; line-height: 1.45; color: #fde68a; font-weight: 700;
+    }
+    .jg-sijil span { font-size: 1.35rem; }
+
     @media (prefers-reduced-motion: reduce) {
       .palang, .mini-trek i, .helaian, .lapik { transition: none; }
       .h-isi.masuk { animation: none; }
@@ -457,6 +513,18 @@
       </div>
     </section>
 
+    <!-- ══ KAJIAN JOGGING (19 Dis): aktiviti fizikal setiap hari ══ -->
+    <section class="kad kad-jogging" aria-label="Kajian jogging">
+      <span class="lencana lencana-jog">🏃 Kajian jogging</span>
+      <h2>Pilih aktiviti fizikal setiap hari</h2>
+      <div class="kad-sub">Tak kisah ada quiz atau lain-lain. Kecuali kau terlambat study (last minute), sebab tu elakkan last minute sebelum exam.</div>
+      <button class="jg-tekan" type="button" data-buka="jogging" aria-label="Graf jogging: fokus naik, anxiety turun, mata merit naik. Tekan untuk baca kajian penuh.">
+        <div class="pg" id="jg-graf"></div>
+      </button>
+      <div class="jg-amaran">😴 Bila baru mula: jogging buat kau mengantuk, atau tidur 3 jam lebih daripada biasa.</div>
+      <button class="btn-jog" type="button" data-buka="jogging"><span class="jg-ikon">🏃</span><span><b>Baca kajian jogging penuh</b><small>Paksa study 3 jam berbanding jogging</small></span><span class="kk-anak">›</span></button>
+    </section>
+
     <!-- ══ BUTIRAN SETIAP PALANG ══ -->
     <div class="tajuk-bahagian">Kajian yang sudah dibuat</div>
     <div class="senarai" id="senarai"></div>
@@ -468,7 +536,7 @@
       <ul class="jangan" id="jangan"></ul>
     </section>
 
-    <div class="kaki">Kajian peribadi · dikemas kini 16 Dis 2026</div>
+    <div class="kaki">Kajian peribadi · dikemas kini 19 Dis 2026</div>
   </div>
 
   <!-- ══ HELAIAN BAWAH ══ -->
@@ -618,12 +686,45 @@
       }
     };
 
+    // Kajian jogging (19 Dis): aktiviti fizikal setiap hari. Graf: biasa (tanpa jogging) berbanding dengan jogging.
+    var JOG = {
+      graf: [
+        { label: 'Fokus', arah: '↑', biasa: 5, jogging: 8 },
+        { label: 'Anxiety', arah: '↓', biasa: 7, jogging: 3 },
+        { label: 'Mata merit', arah: '↑', biasa: 2, jogging: 7 }
+      ],
+      mula: [
+        'Jogging akan buat kau <b>mengantuk</b>, atau <b>tidur 3 jam lebih</b> daripada biasa, kalau baru mula.'
+      ],
+      beritaBaik: [
+        'Memang kalau kau paksa study selama tiga jam tu pun, kau akan <b>rasa malas</b> dan hidup straight bila berulang.',
+        'Kau <b>takkan konsisten</b>.',
+        'Bila ditambah masa pun, memang sama je, malah <b>rugi dari segi fizikal</b>.'
+      ],
+      ingat: [
+        'Pilih jalan yang ada <b>aktiviti fizikal setiap hari</b>. Tak kisah ada quiz atau lain-lain.',
+        'Kecuali kau terlambat study untuk quiz tu (<b>last minute</b>).',
+        'Sebab tu, <b>elakkan last minute</b> sebelum exam.'
+      ],
+      kesan: [
+        'Jogging tingkatkan <b>fokus</b> lebih daripada biasa.',
+        'Jogging kurangkan <b>anxiety</b>.',
+        'Jogging naikkan <b>mata merit</b>.'
+      ],
+      sijil: 'Ingat, sijil aktif di luar pun laku.',
+      banding: {
+        paksa: ['Rasa malas', 'Hidup straight bila berulang', 'Takkan konsisten', 'Tambah masa pun sama je', 'Rugi dari segi fizikal'],
+        jog: ['Fokus lebih daripada biasa', 'Anxiety turun', 'Mata merit naik', 'Sijil aktif di luar pun laku']
+      }
+    };
+
     var JANGAN = [
       { ikon: '🎧', tajuk: 'Audio text to speech', isi: 'Paling mengantuk. Habis satu bab tapi tak ingat apa-apa.', buka: 'audio' },
       { ikon: '📖', tajuk: 'Baca skrip deeplearn', isi: 'Makan masa, anxiety tinggi, terpaksa goreng dalam exam.', buka: 'baca' },
       { ikon: '✍️', tajuk: 'Tulis atau taip banyak kali sampai ingat', isi: 'Tak kekal lama dalam otak dan ambil masa lama gila (semester 1).', buka: 'baca' },
       { ikon: '🔁', tajuk: 'Hafal satu bab sampai lekat', isi: 'Bab lain tertinggal (SPM).', buka: 'spm' },
-      { ikon: '📚', tajuk: 'Membaca berjam-jam setiap hari', isi: 'Gadai seharian, akhirnya hanya 5A (SPM).', buka: 'spm' }
+      { ikon: '📚', tajuk: 'Membaca berjam-jam setiap hari', isi: 'Gadai seharian, akhirnya hanya 5A (SPM).', buka: 'spm' },
+      { ikon: '🪑', tajuk: 'Paksa study 3 jam, tinggal aktiviti fizikal', isi: 'Rasa malas, hidup straight bila berulang, tak konsisten, rugi dari segi fizikal.', buka: 'jogging' }
     ];
 
     // ═══ BANTUAN ═══
@@ -805,14 +906,48 @@
       return h;
     }
 
+    // Kajian jogging: graf (kad utama dan helaian) + helaian penuh
+    function htmlGrafJog() {
+      return '<div class="legenda"><span class="leg"><i class="titik titik-kelabu"></i>Biasa, tanpa jogging</span><span class="leg"><i class="titik titik-hijau"></i>Dengan jogging</span></div>' +
+        '<div class="pg-graf">' + JOG.graf.map(function (g) {
+          return '<div class="pg-kmp"><div class="pg-palang">' +
+            '<div class="palang kelabu" data-nilai="' + g.biasa + '"><span class="nilai">0</span></div>' +
+            '<div class="palang hijau" data-nilai="' + g.jogging + '"><span class="nilai">0</span></div>' +
+            '</div><div class="pg-label">' + g.label + ' <span class="jg-arah">' + g.arah + '</span></div></div>';
+        }).join('') + '</div>' +
+        '<div class="pg-nota">Skala 0 hingga 10, anggaran sendiri</div>';
+    }
+    function lukisJogging() { $('jg-graf').innerHTML = htmlGrafJog(); }
+    function htmlJogging() {
+      var senarai = function (x) { return x.map(function (y) { return '<li>' + y + '</li>'; }).join(''); };
+      var h = '<div class="h-kepala">' +
+        '<div class="h-ikon">🏃</div>' +
+        '<div class="h-no">Kajian aktiviti fizikal</div>' +
+        '<h2 id="h-tajuk">Jogging setiap hari</h2>' +
+        '<div class="h-chip"><span class="chip chip-terbaik">🏃 Pilih aktiviti fizikal setiap hari</span></div>' +
+      '</div>';
+      h += '<div class="pg">' + htmlGrafJog() + '</div>';
+      [['😴', 'Bila baru mula', JOG.mula], ['💡', 'Berita baik', JOG.beritaBaik]].forEach(function (b) {
+        h += '<section class="h-bhg"><h3><span>' + b[0] + '</span>' + b[1] + '</h3><ul>' + senarai(b[2]) + '</ul></section>';
+      });
+      h += '<section class="h-bhg"><h3><span>🎯</span>Ingat</h3><ol>' + senarai(JOG.ingat) + '</ol></section>';
+      h += '<section class="h-bhg"><h3><span>📈</span>Kesan jogging</h3><ul>' + senarai(JOG.kesan) + '</ul></section>';
+      h += '<section class="h-bhg"><h3><span>⚖️</span>Paksa study 3 jam berbanding jogging</h3><div class="banding">' +
+        '<div class="b-paksa"><h5>Paksa study 3 jam</h5><ul>' + senarai(JOG.banding.paksa) + '</ul></div>' +
+        '<div class="b-jog"><h5>Jogging setiap hari</h5><ul>' + senarai(JOG.banding.jog) + '</ul></div>' +
+      '</div></section>';
+      h += '<div class="jg-sijil"><span>🏅</span>' + JOG.sijil + '</div>';
+      return h;
+    }
+
     // Tindanan helaian: setiap helaian dibuka = satu langkah sejarah, jadi butang BACK phone menutupnya
     var tindanan = [];
     var helaian = $('helaian'), lapik = $('lapik'), isi = $('h-isi');
     function lukisHelaian(id) {
       var k = cariKajian(id);
-      helaian.style.setProperty('--aksen', k ? k.aksen : (id === 'pres' ? '#f87171' : '#f97316'));
-      isi.innerHTML = k ? htmlKajian(k) : (id === 'pres' ? htmlPres() : htmlSpm());
-      if (id === 'pres') { // graf presentation naik bila helaian dibuka
+      helaian.style.setProperty('--aksen', k ? k.aksen : (id === 'pres' ? '#f87171' : id === 'jogging' ? '#34d399' : '#f97316'));
+      isi.innerHTML = k ? htmlKajian(k) : (id === 'pres' ? htmlPres() : id === 'jogging' ? htmlJogging() : htmlSpm());
+      if (id === 'pres' || id === 'jogging') { // graf presentation / jogging naik bila helaian dibuka
         setTimeout(function () {
           Array.prototype.forEach.call(isi.querySelectorAll('.pg .palang'), function (p) {
             var v = +p.getAttribute('data-nilai');
@@ -886,6 +1021,7 @@
     lukisGraf();
     lukisSenarai();
     lukisJangan();
+    lukisJogging();
     requestAnimationFrame(function () { requestAnimationFrame(hidupkan); });
     window.__kajian = { KAJIAN: KAJIAN, SPM: SPM, teksBiasa: teksBiasa };
   })();
